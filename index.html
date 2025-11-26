@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StyleCycle – AI-Powered Clothing Recycling</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">StyleCycle</div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#problem">Why</a>
+      <a href="#analyzer">Analyze Item</a>
+      <a href="#chatbot">Chatbot</a>
+      <a href="#ngos">NGOs & Map</a>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <h1>StyleCycle</h1>
+      <p>AI-powered platform to recycle, donate, and upcycle your clothes responsibly.</p>
+      <button onclick="scrollToSection('analyzer')">Try the Assistant</button>
+    </div>
+    <div class="hero-image">
+      <div class="hero-card">
+        <h3>Turn Old Clothes into New Stories</h3>
+        <p>Upload an item and get smart DIY, recycling, or donation suggestions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" class="section light">
+    <h2>Why StyleCycle?</h2>
+    <p>
+      Textile waste is growing every year, and most clothes end up in landfills instead of being reused or recycled.
+      StyleCycle helps users manage wardrobes in a sustainable, fashionable way.
+    </p>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Reduce Waste</h3>
+        <p>Shift unused items from cupboards to donation, recycling, or creative upcycling.</p>
+      </div>
+      <div class="feature-card">
+        <h3>AI Sorting Assistant</h3>
+        <p>Analyze each clothing item to suggest the best action based on condition and material.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Community Impact</h3>
+        <p>Connect with nearby NGOs, recycling units, and upcycling partners.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>How It Works</h2>
+    <ol class="steps">
+      <li>Upload a picture of your clothing item.</li>
+      <li>Select the material and condition of the item.</li>
+      <li>Get recommendations: DIY ideas, recycling, or donation.</li>
+      <li>Find nearby NGOs and recycling centers on the map.</li>
+      <li>Chat with StyleBot for personalized upcycling tips.</li>
+    </ol>
+  </section>
+
+  <section id="analyzer" class="section analyzer">
+    <h2>Upload & Analyze Your Item</h2>
+    <div class="analyzer-container">
+      <div class="analyzer-inputs">
+        <label for="itemImage">Upload item image</label>
+        <input type="file" id="itemImage" accept="image/*" />
+        
+        <label for="itemType">Item type</label>
+        <select id="itemType">
+          <option value="">Select type</option>
+          <option value="tshirt">T-Shirt</option>
+          <option value="shirt">Shirt</option>
+          <option value="jeans">Jeans</option>
+          <option value="jacket">Jacket</option>
+          <option value="dress">Dress</option>
+          <option value="sweater">Sweater</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="material">Material</label>
+        <select id="material">
+          <option value="">Select material</option>
+          <option value="cotton">Cotton</option>
+          <option value="denim">Denim</option>
+          <option value="wool">Wool</option>
+          <option value="polyester">Polyester</option>
+          <option value="mix">Mixed Fabric</option>
+        </select>
+
+        <label for="condition">Condition</label>
+        <select id="condition">
+          <option value="">Select condition</option>
+          <option value="like-new">Like New</option>
+          <option value="good">Good</option>
+          <option value="average">Average</option>
+          <option value="poor">Poor / Torn / Stained</option>
+        </select>
+
+        <button onclick="analyzeItem()">Analyze Item</button>
+      </div>
+
+      <div class="analyzer-result" id="analyzerResult">
+        <h3>Recommendations</h3>
+        <p>Upload an item and click “Analyze Item” to see suggestions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="chatbot" class="section chatbot-section">
+    <h2>StyleBot – Your Recycling Assistant</h2>
+    <p>Ask StyleBot how to recycle, donate, or upcycle your clothes.</p>
+    <div class="chatbot-widget">
+      <div class="chat-window" id="chatWindow">
+        <div class="message bot">Hi! I’m StyleBot. Ask me how to reuse, recycle, or donate your clothes.</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask something like: How can I upcycle old jeans?" />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ngos" class="section light ngos-section">
+    <h2>Nearby NGOs & Recycling Centers</h2>
+    <p>These are sample NGOs and recycling units you can contact to donate or recycle your items.</p>
+    <div class="ngo-layout">
+      <div class="ngo-list">
+        <div class="ngo-card">
+          <h3>Green Threads Foundation</h3>
+          <p>Sector 45, Gurugram – Accepts clothes in good condition for underprivileged families.</p>
+        </div>
+        <div class="ngo-card">
+          <h3>RecycleNow Center</h3>
+          <p>Udyog Vihar, Gurugram – Textile recycling and fabric repurposing unit.</p>
+        </div>
+        <div class="ngo-card">
+          <h3>Hope & Cloth NGO</h3>
+          <p>DLF Phase 3, Gurugram – Partners with local communities for cloth donation drives.</p>
+        </div>
+      </div>
+      <div class="ngo-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.927834!2d77.0428!3d28.4595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d18f5b9b6f7e7%3A0x2f6c!2sGurugram!5e0!3m2!1sen!2sin!4v1700000000000"
+          width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>StyleCycle – AI-Powered Clothing Recycling Platform | Academic Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
